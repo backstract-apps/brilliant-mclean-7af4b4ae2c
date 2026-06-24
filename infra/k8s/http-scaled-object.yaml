@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: brilliant-mclean-7af4b4ae2c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-1dafb8-coll-1294cb0cba1f4e1faab20d2088e1be09/ # e.g. /infallible-naveen-... brilliant-mclean-7af4b4ae2c/
+  scaleTargetRef:
+    name: brilliant-mclean-7af4b4ae2c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: brilliant-mclean-7af4b4ae2c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

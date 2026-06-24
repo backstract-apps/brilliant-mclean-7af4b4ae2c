@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: brilliant-mclean-7af4b4ae2c-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /eu-west-1-backstractelb-1dafb8-coll-1294cb0cba1f4e1faab20d2088e1be09
+      backendRefs:
+        - name: brilliant-mclean-7af4b4ae2c-srv
+          port: 80

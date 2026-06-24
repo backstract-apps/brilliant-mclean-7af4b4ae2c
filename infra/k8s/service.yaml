@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: brilliant-mclean-7af4b4ae2c-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: brilliant-mclean-7af4b4ae2c
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
